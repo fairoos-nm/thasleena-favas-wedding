@@ -46,15 +46,14 @@ window.WEDDING_CONFIG = {
   // Venue Details
   venue: {
     name: "GRETNA GREEN",
-    city: "Kozhikode, Kerala",
-    fullAddress: "Gretna Green, Kozhikode, Kerala, India",
-    note: "Join us at Gretna Green in Kozhikode as we begin our new chapter together. Parking and guest assistance will be available at the entrance.",
-    // Update with your exact Google Maps share URL when ready
+    city: "Malayamma, Kozhikode, Kerala",
+    fullAddress: "Gretna Green, Malayamma, Kozhikode, Kerala",
+    note: "Join us at Gretna Green in Malayamma, Kozhikode as we begin our new chapter together. Parking and guest assistance will be available at the entrance.",
+    // Google Maps link & embed for Gretna Green, Malayamma
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Gretna+Green+Kozhikode+Kerala",
-    // Embedded map query (you can paste a Google Maps Embed iframe URL here)
+      "https://www.google.com/maps/search/?api=1&query=Gretna+Green+Malayamma+Kozhikode+Kerala",
     mapsEmbedUrl:
-      "https://maps.google.com/maps?q=Gretna+Green+Kozhikode+Kerala&t=&z=14&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=Gretna+Green+Malayamma+Kozhikode+Kerala&t=&z=15&ie=UTF8&iwloc=&output=embed",
   },
 
   // Events Schedule (edit, add, or remove items freely)
@@ -63,7 +62,7 @@ window.WEDDING_CONFIG = {
       badge: "Thursday · 07 Jan 2027",
       title: "Guest Arrival & Welcome",
       time: "10:00 AM IST",
-      venue: "Gretna Green, Kozhikode",
+      venue: "Gretna Green, Malayamma, Kozhikode",
       description:
         "Warm welcomes, refreshments, and time to gather with family and loved ones before the ceremony.",
       dressNote: "Festive / Traditional Attire",
@@ -72,7 +71,7 @@ window.WEDDING_CONFIG = {
       badge: "Main Ceremony",
       title: "The Wedding Celebration",
       time: "10:30 AM IST",
-      venue: "Gretna Green, Kozhikode",
+      venue: "Gretna Green, Malayamma, Kozhikode",
       description:
         "With the blessings of Allah and our families, we unite in faith, love, and gratitude.",
       dressNote: "Warm Ivory, Gold & Pastel Tones",
@@ -82,7 +81,7 @@ window.WEDDING_CONFIG = {
       badge: "Following the Ceremony",
       title: "Wedding Feast & Blessings",
       time: "12:30 PM IST",
-      venue: "Gretna Green, Kozhikode",
+      venue: "Gretna Green, Malayamma, Kozhikode",
       description:
         "Share a joyful meal, capture memories together, and shower the newlyweds with your prayers and duas.",
       dressNote: "Family Portraits & Dining",
@@ -119,7 +118,7 @@ window.WEDDING_CONFIG = {
     {
       src: "assets/venue-pavilion.jpg",
       alt: "Warm ivory and gold editorial illustration of a serene Kerala garden wedding courtyard",
-      caption: "Gretna Green · Kozhikode",
+      caption: "Gretna Green · Malayamma, Kozhikode",
     },
     {
       src: "assets/hero-floral.jpg",
@@ -157,8 +156,9 @@ window.WEDDING_CONFIG = {
     "📅 *07 • 01 • 2027*",
     "Thursday · 10:30 AM IST",
     "",
-    "📍 *GRETNA GREEN*",
+    "📍 *GRETNA GREEN, Malayamma*",
     "Kozhikode, Kerala",
+    "🗺️ Map: https://www.google.com/maps/search/?api=1&query=Gretna+Green+Malayamma+Kozhikode+Kerala",
     "",
     "Together with our families, we invite you to celebrate our special day.",
     "",
