@@ -142,6 +142,33 @@ window.WEDDING_CONFIG = {
     formspreeUrl: "",
   },
 
+  // Shareable Invitation Message
+  // Supports WhatsApp formatting (*bold*, _italic_).
+  // Use {url} where you want the live website link placed.
+  shareMessage: [
+    "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "",
+    "_Two hearts, One beautiful journey…_",
+    "With the blessings of Allah,",
+    "",
+    "*SAVE THE DATE*",
+    "*THASLEENA & FAVAS*",
+    "",
+    "📅 *07 • 01 • 2027*",
+    "Thursday · 10:30 AM IST",
+    "",
+    "📍 *GRETNA GREEN*",
+    "Kozhikode, Kerala",
+    "",
+    "Together with our families, we invite you to celebrate our special day.",
+    "",
+    "إِنْ شَاءَ اللَّهُ",
+    "_Our Forever Begins…_",
+    "",
+    "✨ View invitation, venue map & RSVP:",
+    "{url}",
+  ].join("\n"),
+
   // Subtle decorative background music is intentionally omitted by default
   // to keep the static experience fast, clean, and respectful of guest devices.
   footerNote: "Made with love & prayers for Thasleena & Favas",
