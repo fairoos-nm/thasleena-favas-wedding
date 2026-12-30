@@ -136,9 +136,9 @@ window.WEDDING_CONFIG = {
       caption: "Gretna Green · Malayamma, Kozhikode",
     },
     {
-      src: "assets/hero-floral.jpg",
-      alt: "Delicate white roses, cream jasmine, and champagne gold foliage",
-      caption: "07 • 01 • 2027",
+      src: "assets/quran-verse-card.jpg",
+      alt: "Surah Ar-Rum 30:21 calligraphy on ivory floral card — And He placed between you affection and mercy",
+      caption: "Surah Ar-Rum · 30:21",
     },
   ],
 
