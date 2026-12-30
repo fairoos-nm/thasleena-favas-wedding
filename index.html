@@ -199,16 +199,28 @@
             </p>
           </div>
 
-          <div class="video-shell reveal" id="video-shell">
+          <div class="video-shell portrait reveal" id="video-shell">
             <div class="video-frame" id="video-frame">
-              <iframe
-                id="video-embed"
-                title="Thasleena &amp; Favas — Save the Date Film"
-                src="https://drive.google.com/file/d/1W0XOO3eNibHvPUqxC913qiBZvEvF2Q0B/preview"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
+              <button
+                type="button"
+                class="video-poster"
+                id="video-poster"
+                aria-label="Play Save the Date Film"
+              >
+                <img
+                  src="assets/rings-flatlay.jpg"
+                  alt="Thasleena &amp; Favas — Save the Date Film cover"
+                  id="video-poster-img"
+                />
+                <span class="video-poster-overlay" aria-hidden="true">
+                  <span class="video-play-circle">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="8 5 20 12 8 19 8 5" />
+                    </svg>
+                  </span>
+                  <span class="video-play-label">Play Film</span>
+                </span>
+              </button>
             </div>
           </div>
 
