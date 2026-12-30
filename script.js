@@ -66,21 +66,51 @@
     setText("hero-venue-city", cfg.venue?.city);
     setText("hero-invite-copy", cfg.inviteMessage);
 
-    // Save the Date Video
+    // Save the Date Video (Zero-Chrome Poster + MP4 / Embed on Click)
     const videoSection = document.getElementById("video");
     if (videoSection && cfg.video) {
-      if (cfg.video.show === false || !cfg.video.embedUrl) {
+      if (cfg.video.show === false || (!cfg.video.mp4Url && !cfg.video.embedUrl)) {
         videoSection.style.display = "none";
       } else {
         setText("video-eyebrow", cfg.video.eyebrow || "A Little Preview");
         setText("video-heading", cfg.video.heading || "Save the Date Film");
         setText("video-subtext", cfg.video.subtext || "");
+
         const shell = document.getElementById("video-shell");
         if (shell) {
           shell.classList.toggle("portrait", cfg.video.orientation === "portrait");
         }
-        const embed = document.getElementById("video-embed");
-        if (embed) embed.src = cfg.video.embedUrl;
+
+        const posterImg = document.getElementById("video-poster-img");
+        if (posterImg && cfg.video.poster) {
+          posterImg.src = cfg.video.poster;
+        }
+
+        const posterBtn = document.getElementById("video-poster");
+        const frame = document.getElementById("video-frame");
+        if (frame && cfg.video.mp4Url) {
+          // If a direct .mp4 is configured, render native HTML5 player immediately
+          const video = document.createElement("video");
+          video.src = cfg.video.mp4Url;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          if (cfg.video.poster) video.poster = cfg.video.poster;
+          video.setAttribute("aria-label", `${cfg.bride} & ${cfg.groom} — Save the Date Film`);
+          frame.innerHTML = "";
+          frame.appendChild(video);
+        } else if (posterBtn && frame && cfg.video.embedUrl) {
+          posterBtn.addEventListener("click", () => {
+            const iframe = document.createElement("iframe");
+            iframe.title = `${cfg.bride} & ${cfg.groom} — Save the Date Film`;
+            iframe.src = cfg.video.embedUrl;
+            iframe.allow = "autoplay; fullscreen; picture-in-picture";
+            iframe.allowFullscreen = true;
+            frame.innerHTML = "";
+            frame.appendChild(iframe);
+          });
+        }
+
         const directLink = document.getElementById("video-direct-link");
         if (directLink) {
           if (cfg.video.directUrl) {
