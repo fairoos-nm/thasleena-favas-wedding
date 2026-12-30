@@ -22,20 +22,19 @@ window.WEDDING_CONFIG = {
   closingArabic: "إِنْ شَاءَ اللَّهُ",
   closingLine: "Our Forever Begins…",
 
-  // Save the Date Video (local .mp4, YouTube embed, or Google Drive embed)
-  // For completely zero Drive chrome during playback, drop your .mp4 in assets/
-  // and set mp4Url: "assets/save-the-date.mp4" (leave "" to use embedUrl on click).
+  // Save the Date Video (scroll-triggered autoplay with native .mp4)
+  // Drop your .mp4 into assets/ and set mp4Url: "assets/save-the-date.mp4"
+  // for true scroll autoplay, mute/unmute toggle, and ZERO Google Drive UI.
   video: {
     show: true,
     eyebrow: "A Little Preview",
     heading: "Save the Date Film",
-    subtext: "Press play to share in the joy of our upcoming celebration.",
+    subtext: "Scroll to watch a glimpse of our upcoming celebration.",
     mp4Url: "",
     poster: "assets/rings-flatlay.jpg",
     embedUrl:
       "https://drive.google.com/file/d/1W0XOO3eNibHvPUqxC913qiBZvEvF2Q0B/preview",
-    directUrl:
-      "https://drive.google.com/file/d/1W0XOO3eNibHvPUqxC913qiBZvEvF2Q0B/view?usp=sharing",
+    directUrl: "",
     // Set to "portrait" for vertical (9:16) reels or "landscape" for horizontal (16:9)
     orientation: "portrait",
   },
