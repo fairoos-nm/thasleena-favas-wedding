@@ -162,6 +162,8 @@ window.WEDDING_CONFIG = {
   // Supports WhatsApp formatting (*bold*, _italic_).
   // Use {url} where you want the live website link placed.
   shareMessage: [
+    "{url}",
+    "",
     "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     "",
     "_Two hearts, One beautiful journey…_",
@@ -175,15 +177,14 @@ window.WEDDING_CONFIG = {
     "",
     "📍 *GRETNA GREEN, Malayamma*",
     "Kozhikode, Kerala",
-    "🗺️ Map: https://www.google.com/maps/search/?api=1&query=Gretna+Green+Malayamma+Kozhikode+Kerala",
     "",
     "Together with our families, we invite you to celebrate our special day.",
     "",
     "إِنْ شَاءَ اللَّهُ",
     "_Our Forever Begins…_",
     "",
-    "✨ View invitation, venue map & RSVP:",
-    "{url}",
+    "🗺️ Directions:",
+    "https://www.google.com/maps/search/?api=1&query=Gretna+Green+Malayamma+Kozhikode+Kerala",
   ].join("\n"),
 
   // Subtle decorative background music is intentionally omitted by default
