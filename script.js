@@ -479,14 +479,54 @@
       });
     }
 
-    // Share invitation
+    // Build rich formatted invitation message for sharing
+    function getShareMessage() {
+      const url = window.location.origin + window.location.pathname;
+      if (cfg.shareMessage) {
+        return cfg.shareMessage.includes("{url}")
+          ? cfg.shareMessage.replace(/\{url\}/g, url)
+          : `${cfg.shareMessage}\n\n${url}`;
+      }
+      return [
+        cfg.openingArabic,
+        "",
+        `_${cfg.tagline}_`,
+        cfg.blessingLine,
+        "",
+        `*${cfg.eyebrow}*`,
+        `*${cfg.coupleTitle}*`,
+        "",
+        `📅 *${cfg.displayDate}*`,
+        cfg.displayDayTime,
+        "",
+        `📍 *${cfg.venue?.name}*`,
+        cfg.venue?.city,
+        "",
+        cfg.inviteMessage,
+        "",
+        cfg.closingArabic,
+        `_${cfg.closingLine}_`,
+        "",
+        `✨ View invitation & RSVP:\n${url}`,
+      ]
+        .filter((line) => line !== undefined && line !== null)
+        .join("\n");
+    }
+
+    // Direct Share on WhatsApp (opens contact picker, no number needed)
+    const shareWaBtn = document.getElementById("share-whatsapp-btn");
+    if (shareWaBtn) {
+      shareWaBtn.href = `https://wa.me/?text=${encodeURIComponent(getShareMessage())}`;
+    }
+
+    // Share invitation (native share sheet with formatted message, or copy message)
     const shareBtn = document.getElementById("share-invite-btn");
     if (shareBtn) {
       shareBtn.addEventListener("click", async () => {
+        const message = getShareMessage();
         const shareData = {
           title: `${cfg.bride} & ${cfg.groom} — Wedding Invitation`,
-          text: `${cfg.tagline}\n${cfg.coupleTitle} · ${cfg.displayDate} (${cfg.displayDayTime}) at ${cfg.venue?.name}, ${cfg.venue?.city}.`,
-          url: window.location.href,
+          text: message,
         };
         if (navigator.share) {
           try {
@@ -495,8 +535,16 @@
             // User dismissed share sheet
           }
         } else {
-          copyToClipboard(window.location.href, "Invitation link copied");
+          copyToClipboard(message, "Formatted invitation copied");
         }
+      });
+    }
+
+    // Copy full formatted invitation message
+    const copyInviteBtn = document.getElementById("copy-invite-btn");
+    if (copyInviteBtn) {
+      copyInviteBtn.addEventListener("click", () => {
+        copyToClipboard(getShareMessage(), "Invitation message copied");
       });
     }
 
