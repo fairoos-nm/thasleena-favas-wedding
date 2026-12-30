@@ -22,6 +22,21 @@ window.WEDDING_CONFIG = {
   closingArabic: "إِنْ شَاءَ اللَّهُ",
   closingLine: "Our Forever Begins…",
 
+  // Save the Date Video (Google Drive embed, YouTube embed, or local .mp4)
+  // For Google Drive, make sure sharing is set to "Anyone with the link -> Viewer".
+  video: {
+    show: true,
+    eyebrow: "A Little Preview",
+    heading: "Save the Date Film",
+    subtext: "Press play to share in the joy of our upcoming celebration.",
+    embedUrl:
+      "https://drive.google.com/file/d/1W0XOO3eNibHvPUqxC913qiBZvEvF2Q0B/preview",
+    directUrl:
+      "https://drive.google.com/file/d/1W0XOO3eNibHvPUqxC913qiBZvEvF2Q0B/view?usp=sharing",
+    // Set to "portrait" for vertical (9:16) reels or "landscape" for horizontal (16:9)
+    orientation: "landscape",
+  },
+
   // Optional Quranic / Blessing Quote (set text to "" to hide)
   quote: {
     text: "And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them; and He placed between you affection and mercy.",
