@@ -66,6 +66,32 @@
     setText("hero-venue-city", cfg.venue?.city);
     setText("hero-invite-copy", cfg.inviteMessage);
 
+    // Save the Date Video
+    const videoSection = document.getElementById("video");
+    if (videoSection && cfg.video) {
+      if (cfg.video.show === false || !cfg.video.embedUrl) {
+        videoSection.style.display = "none";
+      } else {
+        setText("video-eyebrow", cfg.video.eyebrow || "A Little Preview");
+        setText("video-heading", cfg.video.heading || "Save the Date Film");
+        setText("video-subtext", cfg.video.subtext || "");
+        const shell = document.getElementById("video-shell");
+        if (shell) {
+          shell.classList.toggle("portrait", cfg.video.orientation === "portrait");
+        }
+        const embed = document.getElementById("video-embed");
+        if (embed) embed.src = cfg.video.embedUrl;
+        const directLink = document.getElementById("video-direct-link");
+        if (directLink) {
+          if (cfg.video.directUrl) {
+            directLink.href = cfg.video.directUrl;
+          } else {
+            directLink.style.display = "none";
+          }
+        }
+      }
+    }
+
     // Quote & optional families
     const quoteWrap = document.getElementById("quote-section");
     if (cfg.quote?.text) {
