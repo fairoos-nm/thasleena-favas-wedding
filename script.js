@@ -89,16 +89,74 @@
         const posterBtn = document.getElementById("video-poster");
         const frame = document.getElementById("video-frame");
         if (frame && cfg.video.mp4Url) {
-          // If a direct .mp4 is configured, render native HTML5 player immediately
+          // Chromeless native HTML5 video with scroll-triggered muted autoplay
           const video = document.createElement("video");
           video.src = cfg.video.mp4Url;
-          video.controls = true;
+          video.muted = true;
+          video.defaultMuted = true;
+          video.loop = true;
           video.playsInline = true;
           video.preload = "metadata";
+          video.setAttribute("muted", "");
+          video.setAttribute("playsinline", "");
           if (cfg.video.poster) video.poster = cfg.video.poster;
           video.setAttribute("aria-label", `${cfg.bride} & ${cfg.groom} — Save the Date Film`);
+
+          const soundBtn = document.createElement("button");
+          soundBtn.type = "button";
+          soundBtn.className = "video-sound-btn";
+          const setSoundLabel = () => {
+            if (video.muted) {
+              soundBtn.setAttribute("aria-label", "Unmute video");
+              soundBtn.innerHTML =
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Sound</span>';
+            } else {
+              soundBtn.setAttribute("aria-label", "Mute video");
+              soundBtn.innerHTML =
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Mute</span>';
+            }
+          };
+          setSoundLabel();
+
+          soundBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            video.muted = !video.muted;
+            if (!video.muted && video.paused) {
+              video.play().catch(() => {});
+            }
+            setSoundLabel();
+          });
+
+          // Tap video itself to pause / resume
+          video.addEventListener("click", () => {
+            if (video.paused) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+
           frame.innerHTML = "";
-          frame.appendChild(video);
+          frame.append(video, soundBtn);
+
+          // Autoplay when scrolled into view, pause when scrolled away
+          if ("IntersectionObserver" in window) {
+            const videoObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    video.play().catch(() => {});
+                  } else {
+                    video.pause();
+                  }
+                });
+              },
+              { threshold: 0.4 }
+            );
+            videoObserver.observe(frame);
+          } else {
+            video.play().catch(() => {});
+          }
         } else if (posterBtn && frame && cfg.video.embedUrl) {
           posterBtn.addEventListener("click", () => {
             const iframe = document.createElement("iframe");
@@ -109,15 +167,6 @@
             frame.innerHTML = "";
             frame.appendChild(iframe);
           });
-        }
-
-        const directLink = document.getElementById("video-direct-link");
-        if (directLink) {
-          if (cfg.video.directUrl) {
-            directLink.href = cfg.video.directUrl;
-          } else {
-            directLink.style.display = "none";
-          }
         }
       }
     }
