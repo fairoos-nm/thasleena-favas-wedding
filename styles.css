@@ -690,7 +690,7 @@ textarea {
 }
 
 .video-shell.portrait {
-  max-width: 420px;
+  max-width: 390px;
 }
 
 .video-frame {
@@ -714,6 +714,88 @@ textarea {
   height: 100%;
   border: 0;
   display: block;
+  object-fit: cover;
+}
+
+/* Custom Zero-Chrome Poster Overlay */
+.video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #1f1a15;
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+}
+
+.video-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease, filter 0.4s ease;
+  filter: brightness(0.92);
+}
+
+.video-poster:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.84);
+}
+
+.video-poster-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  background: linear-gradient(
+    180deg,
+    rgba(37, 31, 25, 0.14) 0%,
+    rgba(37, 31, 25, 0.34) 100%
+  );
+}
+
+.video-play-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 246, 238, 0.92);
+  border: 1px solid var(--gold-light);
+  color: var(--gold-deep);
+  box-shadow: 0 18px 36px -12px rgba(37, 31, 25, 0.45);
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.video-play-circle svg {
+  width: 24px;
+  height: 24px;
+  margin-left: 3px;
+}
+
+.video-poster:hover .video-play-circle,
+.video-poster:focus-visible .video-play-circle {
+  transform: scale(1.08);
+  background: var(--gold-deep);
+  color: #fffdf9;
+  border-color: var(--gold-deep);
+}
+
+.video-play-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #fffdf9;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .video-actions {
