@@ -1281,6 +1281,14 @@ textarea {
   margin: 0 0 1.8rem;
 }
 
+.footer-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
 .footer-note {
   margin-top: 2rem;
   font-size: 0.78rem;
