@@ -206,11 +206,6 @@
       mapEmbed.src = cfg.venue.mapsEmbedUrl;
     }
 
-    // RSVP section
-    setText("rsvp-heading", cfg.rsvp?.heading);
-    setText("rsvp-subtext", cfg.rsvp?.subtext);
-    setText("rsvp-helper", cfg.rsvp?.deadlineText);
-
     // Footer
     setText("footer-arabic", cfg.closingArabic);
     setText("footer-closing", cfg.closingLine);
@@ -460,87 +455,6 @@
     }
   }
 
-  // RSVP Handler (WhatsApp + Optional Formspree + Copy Fallback)
-  function setupRSVP() {
-    const form = document.getElementById("rsvp-form");
-    const statusBox = document.getElementById("rsvp-status");
-    const copyBtn = document.getElementById("rsvp-copy-btn");
-    if (!form) return;
-
-    function buildMessage() {
-      const name = (document.getElementById("rsvp-name")?.value || "").trim();
-      const attending = document.getElementById("rsvp-attending")?.value || "attending";
-      const guests = document.getElementById("rsvp-guests")?.value || "1";
-      const note = (document.getElementById("rsvp-message")?.value || "").trim();
-
-      const statusText =
-        attending === "attending"
-          ? `Joyfully attending (${guests} ${Number(guests) === 1 ? "guest" : "guests"})`
-          : "Unable to attend — sending warm prayers & duas";
-
-      const lines = [
-        `Assalamu Alaikum! RSVP for ${cfg.bride} & ${cfg.groom}'s Wedding (${cfg.displayDate}):`,
-        `Name: ${name || "Guest"}`,
-        `Status: ${statusText}`,
-      ];
-      if (note) lines.push(`Message: ${note}`);
-      return lines.join("\n");
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = (document.getElementById("rsvp-name")?.value || "").trim();
-      if (!name) {
-        showToast("Please enter your name");
-        return;
-      }
-
-      const message = buildMessage();
-      const whatsapp = String(cfg.rsvp?.whatsappNumber || "").replace(/[^\d]/g, "");
-
-      // Optional Formspree background submission
-      if (cfg.rsvp?.formspreeUrl) {
-        try {
-          await fetch(cfg.rsvp.formspreeUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              name,
-              attending: document.getElementById("rsvp-attending")?.value,
-              guests: document.getElementById("rsvp-guests")?.value,
-              message: document.getElementById("rsvp-message")?.value,
-            }),
-          });
-        } catch {
-          // Proceed gracefully to WhatsApp or confirmation message
-        }
-      }
-
-      if (whatsapp) {
-        const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-        if (statusBox) {
-          statusBox.textContent = "Opening WhatsApp with your RSVP message. JazakAllah Khair!";
-          statusBox.classList.add("visible");
-        }
-      } else {
-        await copyToClipboard(message, "RSVP message copied to clipboard");
-        if (statusBox) {
-          statusBox.textContent =
-            "Thank you! Your RSVP message has been copied so you can paste it directly into WhatsApp. (Add your WhatsApp number in config.js to launch WhatsApp automatically.)";
-          statusBox.classList.add("visible");
-        }
-      }
-    });
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => {
-        const msg = buildMessage();
-        copyToClipboard(msg, "RSVP message copied");
-      });
-    }
-  }
-
   // Navigation, Sticky Header, Share, Copy Address, Scroll Reveals
   function setupUI() {
     const header = document.getElementById("site-header");
@@ -612,7 +526,7 @@
         cfg.closingArabic,
         `_${cfg.closingLine}_`,
         "",
-        `✨ View invitation & RSVP:\n${url}`,
+        `✨ View invitation:\n${url}`,
       ]
         .filter((line) => line !== undefined && line !== null)
         .join("\n");
@@ -688,7 +602,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     hydrateContent();
     setupCalendarActions();
-    setupRSVP();
     startCountdown();
     setupUI();
   });

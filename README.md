@@ -10,7 +10,6 @@ A static, Warm Ivory & Gold editorial wedding invitation site built with pure HT
 ## Quick Customization
 
 Open [`config.js`](config.js) to update anything in one place:
-- **WhatsApp RSVP number:** Set `rsvp.whatsappNumber` (with country code, digits only, e.g. `"919876543210"`).
 - **Parents' names:** Set `families.show: true` and fill in `brideParents` / `groomParents`.
 - **Exact Google Maps link:** Update `venue.mapsUrl` and `venue.mapsEmbedUrl` with the exact share link/embed for Gretna Green.
 - **Schedule & Our Story:** Edit the `events` and `story` arrays freely.

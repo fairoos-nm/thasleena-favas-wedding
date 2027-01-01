@@ -86,8 +86,8 @@ window.WEDDING_CONFIG = {
     },
     {
       badge: "Main Ceremony",
-      title: "The Wedding Celebration",
-      time: "10:30 AM IST",
+      title: "Nikah",
+      time: "10:45 AM IST",
       venue: "Gretna Green, Malayamma, Kozhikode",
       description:
         "With the blessings of Allah and our families, we unite in faith, love, and gratitude.",
@@ -97,7 +97,7 @@ window.WEDDING_CONFIG = {
     {
       badge: "Following the Ceremony",
       title: "Wedding Feast & Blessings",
-      time: "12:30 PM IST",
+      time: "11:30 AM IST onwards",
       venue: "Gretna Green, Malayamma, Kozhikode",
       description:
         "Share a joyful meal, capture memories together, and shower the newlyweds with your prayers and duas.",
@@ -143,20 +143,6 @@ window.WEDDING_CONFIG = {
       caption: "Surah Ar-Rum · 30:21",
     },
   ],
-
-  // RSVP Configuration
-  rsvp: {
-    heading: "Kindly Respond",
-    subtext:
-      "Your presence and prayers are the greatest gifts we could ask for. Let us know if you will be joining us.",
-    // Add your WhatsApp number WITH country code, digits only (e.g., "919876543210")
-    // Leave "" until you are ready — guests will get a one-click copy message option in the meantime.
-    whatsappNumber: "",
-    contactName: "Family RSVP Desk",
-    deadlineText: "Please confirm your attendance at your earliest convenience",
-    // Optional: paste a Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxx") to also save responses by email
-    formspreeUrl: "",
-  },
 
   // Shareable Invitation Message
   // Supports WhatsApp formatting (*bold*, _italic_).
