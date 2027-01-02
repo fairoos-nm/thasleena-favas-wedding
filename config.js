@@ -144,6 +144,13 @@ window.WEDDING_CONFIG = {
     },
   ],
 
+  // Background song, starts when the wax seal is tapped.
+  // Put your file in assets/ with this name, or change the path. Leave "" for no music.
+  music: {
+    src: "assets/wedding-song.mp3",
+    volume: 0.6,
+  },
+
   // Shareable Invitation Message
   // Supports WhatsApp formatting (*bold*, _italic_).
   // Use {url} where you want the live website link placed.
@@ -173,7 +180,5 @@ window.WEDDING_CONFIG = {
     "https://www.google.com/maps/search/?api=1&query=Gretna+Green+Malayamma+Kozhikode+Kerala",
   ].join("\n"),
 
-  // Subtle decorative background music is intentionally omitted by default
-  // to keep the static experience fast, clean, and respectful of guest devices.
   footerNote: "Made with love & prayers for Thasleena & Favas",
 };

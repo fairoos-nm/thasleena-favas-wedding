@@ -48,6 +48,74 @@
   </head>
 
   <body>
+    <!-- Sealed Envelope Cover -->
+    <noscript><style>.cover { display: none; }</style></noscript>
+    <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="Wedding invitation envelope">
+      <!-- Inside lining of the envelope -->
+      <div class="cover-lining" aria-hidden="true"></div>
+
+      <!-- The invitation card that comes out -->
+      <div class="letter" aria-hidden="true">
+        <p class="letter-bismillah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="letter-eyebrow">Save the Date</p>
+        <p class="letter-names">
+          <span id="cover-bride">Thasleena</span>
+          <span class="letter-amp">&amp;</span>
+          <span id="cover-groom">Favas</span>
+        </p>
+        <p class="letter-date" id="cover-date">07 • 01 • 2027</p>
+      </div>
+
+      <!-- Envelope pocket -->
+      <div class="envelope" aria-hidden="true">
+        <svg class="cover-body" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polygon class="fold-side" points="0,0 50,55 0,100" />
+          <polygon class="fold-side" points="100,0 50,55 100,100" />
+          <polygon class="fold-bottom" points="0,100 50,48 100,100" />
+          <polyline class="foil" points="0,0 50,55 100,0" />
+          <polyline class="foil" points="0,100 50,48 100,100" />
+          <polyline class="foil foil-thin" points="4,100 50,52 96,100" />
+        </svg>
+        <svg class="cover-corner bl" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M4 96V26C4 13 13 4 26 4H96M13 78V30c0-10 7-17 17-17h48M13 46c20 2 35-13 33-33M13 34c12 0 21-9 21-21M46 24c8-6 20-2 18 7-2 7-11 5-9 0M24 46c-6 8-2 20 7 18 7-2 5-11 0-9" />
+          <circle cx="28" cy="28" r="4" />
+        </svg>
+        <svg class="cover-corner br" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M4 96V26C4 13 13 4 26 4H96M13 78V30c0-10 7-17 17-17h48M13 46c20 2 35-13 33-33M13 34c12 0 21-9 21-21M46 24c8-6 20-2 18 7-2 7-11 5-9 0M24 46c-6 8-2 20 7 18 7-2 5-11 0-9" />
+          <circle cx="28" cy="28" r="4" />
+        </svg>
+      </div>
+
+      <div class="cover-flap" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline class="foil" points="0,0 50,100 100,0" />
+        </svg>
+        <svg class="cover-corner tl" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M4 96V26C4 13 13 4 26 4H96M13 78V30c0-10 7-17 17-17h48M13 46c20 2 35-13 33-33M13 34c12 0 21-9 21-21M46 24c8-6 20-2 18 7-2 7-11 5-9 0M24 46c-6 8-2 20 7 18 7-2 5-11 0-9" />
+          <circle cx="28" cy="28" r="4" />
+        </svg>
+        <svg class="cover-corner tr" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M4 96V26C4 13 13 4 26 4H96M13 78V30c0-10 7-17 17-17h48M13 46c20 2 35-13 33-33M13 34c12 0 21-9 21-21M46 24c8-6 20-2 18 7-2 7-11 5-9 0M24 46c-6 8-2 20 7 18 7-2 5-11 0-9" />
+          <circle cx="28" cy="28" r="4" />
+        </svg>
+        <div class="cover-title">
+          <p class="cover-eyebrow">Wedding Invitation</p>
+          <p class="cover-names">Thasleena &amp; Favas</p>
+        </div>
+      </div>
+
+      <button type="button" class="wax-seal" id="wax-seal" aria-label="Break the seal and open the invitation">
+        <span id="cover-monogram">T &amp; F</span>
+      </button>
+      <p class="cover-hint">Tap the seal to open</p>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto"></audio>
+    <button type="button" class="music-btn" id="music-btn" aria-label="Pause music" hidden>
+      <span aria-hidden="true">♫</span>
+    </button>
+
     <!-- Minimal Sticky Header -->
     <header class="site-header" id="site-header">
       <div class="container nav-inner">

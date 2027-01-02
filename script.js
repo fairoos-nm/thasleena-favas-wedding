@@ -599,10 +599,73 @@
     }
   }
 
+  // Sealed envelope cover + background music
+  function setupCover() {
+    const cover = document.getElementById("cover");
+    const seal = document.getElementById("wax-seal");
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    if (!cover || !seal) return;
+
+    setText("cover-bride", cfg.bride);
+    setText("cover-groom", cfg.groom);
+    setText("cover-date", cfg.displayDate);
+    setText("cover-monogram", cfg.monogram || "T & F");
+
+    const hasMusic = Boolean(music && cfg.music?.src);
+    if (hasMusic) {
+      music.src = cfg.music.src;
+      music.volume = cfg.music.volume ?? 0.6;
+    }
+
+    const syncButton = () => {
+      if (!musicBtn) return;
+      musicBtn.classList.toggle("paused", music.paused);
+      musicBtn.setAttribute("aria-label", music.paused ? "Play music" : "Pause music");
+    };
+    if (hasMusic && musicBtn) {
+      music.addEventListener("play", syncButton);
+      music.addEventListener("pause", syncButton);
+      // Hide the button if the song file is missing or cannot be played
+      music.addEventListener("error", () => (musicBtn.hidden = true));
+      musicBtn.addEventListener("click", () => {
+        if (music.paused) music.play().catch(() => {});
+        else music.pause();
+      });
+
+      // Do not play over the Save the Date film
+      document.getElementById("video-poster")?.addEventListener("click", () => music.pause());
+      document.getElementById("video-frame")?.addEventListener("click", (e) => {
+        const video = e.currentTarget.querySelector("video");
+        if (video && !video.muted) music.pause();
+      });
+    }
+
+    // Always start at the top so the card opens onto the first screen
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    document.body.classList.add("sealed");
+
+    seal.addEventListener("click", () => {
+      // play() must run directly inside the tap, or browsers block the sound
+      if (hasMusic) {
+        if (musicBtn) musicBtn.hidden = Boolean(music.error);
+        music.play().catch(syncButton);
+      }
+      seal.disabled = true;
+      cover.classList.add("opening");
+      setTimeout(() => {
+        cover.remove();
+        document.body.classList.remove("sealed");
+      }, 4200);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     hydrateContent();
     setupCalendarActions();
     startCountdown();
     setupUI();
+    setupCover();
   });
 })();
