@@ -72,39 +72,68 @@
           <polygon class="fold-side" points="0,0 50,55 0,100" />
           <polygon class="fold-side" points="100,0 50,55 100,100" />
           <polygon class="fold-bottom" points="0,100 50,48 100,100" />
+          <polyline class="fold-shadow" points="0,0.8 50,55.8 100,0.8" />
           <polyline class="foil" points="0,0 50,55 100,0" />
           <polyline class="foil" points="0,100 50,48 100,100" />
           <polyline class="foil foil-thin" points="4,100 50,52 96,100" />
-        </svg>
-        <svg class="cover-corner bl" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M4 96V26C4 13 13 4 26 4H96M13 78V30c0-10 7-17 17-17h48M13 46c20 2 35-13 33-33M13 34c12 0 21-9 21-21M46 24c8-6 20-2 18 7-2 7-11 5-9 0M24 46c-6 8-2 20 7 18 7-2 5-11 0-9" />
-          <circle cx="28" cy="28" r="4" />
-        </svg>
-        <svg class="cover-corner br" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M4 96V26C4 13 13 4 26 4H96M13 78V30c0-10 7-17 17-17h48M13 46c20 2 35-13 33-33M13 34c12 0 21-9 21-21M46 24c8-6 20-2 18 7-2 7-11 5-9 0M24 46c-6 8-2 20 7 18 7-2 5-11 0-9" />
-          <circle cx="28" cy="28" r="4" />
         </svg>
       </div>
 
       <div class="cover-flap" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           <polyline class="foil" points="0,0 50,100 100,0" />
-        </svg>
-        <svg class="cover-corner tl" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M4 96V26C4 13 13 4 26 4H96M13 78V30c0-10 7-17 17-17h48M13 46c20 2 35-13 33-33M13 34c12 0 21-9 21-21M46 24c8-6 20-2 18 7-2 7-11 5-9 0M24 46c-6 8-2 20 7 18 7-2 5-11 0-9" />
-          <circle cx="28" cy="28" r="4" />
-        </svg>
-        <svg class="cover-corner tr" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M4 96V26C4 13 13 4 26 4H96M13 78V30c0-10 7-17 17-17h48M13 46c20 2 35-13 33-33M13 34c12 0 21-9 21-21M46 24c8-6 20-2 18 7-2 7-11 5-9 0M24 46c-6 8-2 20 7 18 7-2 5-11 0-9" />
-          <circle cx="28" cy="28" r="4" />
+          <polyline class="foil foil-thin" points="4,0 50,92 96,0" />
         </svg>
         <div class="cover-title">
+          <p class="cover-bismillah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <p class="cover-eyebrow">Wedding Invitation</p>
-          <p class="cover-names">Thasleena &amp; Favas</p>
+          <p class="cover-names">Thasleena <span>&amp;</span> Favas</p>
+          <p class="cover-rule" aria-hidden="true">✦</p>
         </div>
       </div>
 
+      <!-- White roses and gold sparkles -->
+      <div class="flower flower-tl" aria-hidden="true"></div>
+      <div class="flower flower-tr" aria-hidden="true"></div>
+      <div class="flower flower-bl" aria-hidden="true"></div>
+      <div class="flower flower-br" aria-hidden="true"></div>
+      <div class="sparkles" aria-hidden="true">
+        <i style="left:15%;top:20%;animation-delay:1.6s"></i>
+        <i style="left:16%;top:17%;animation-delay:1.3s"></i>
+        <i style="left:72%;top:18%;animation-delay:1.7s"></i>
+        <i style="left:29%;top:58%;animation-delay:1.2s"></i>
+        <i style="left:29%;top:36%;animation-delay:0.4s"></i>
+        <i style="left:11%;top:22%;animation-delay:1.7s"></i>
+        <i style="left:12%;top:57%;animation-delay:1.9s"></i>
+        <i style="left:82%;top:49%;animation-delay:2.8s"></i>
+        <i style="left:16%;top:67%;animation-delay:0.7s"></i>
+        <i style="left:82%;top:69%;animation-delay:0.9s"></i>
+        <i style="left:73%;top:27%;animation-delay:1.0s"></i>
+        <i style="left:29%;top:72%;animation-delay:1.7s"></i>
+        <i style="left:77%;top:59%;animation-delay:1.7s"></i>
+        <i style="left:88%;top:50%;animation-delay:2.0s"></i>
+        <i style="left:85%;top:36%;animation-delay:1.2s"></i>
+        <i style="left:70%;top:41%;animation-delay:1.8s"></i>
+      </div>
+
       <button type="button" class="wax-seal" id="wax-seal" aria-label="Break the seal and open the invitation">
+        <svg class="seal-art" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="wax" cx="36%" cy="30%" r="75%">
+              <stop offset="0" stop-color="#fbeab4" />
+              <stop offset="0.5" stop-color="#c79c49" />
+              <stop offset="1" stop-color="#7c5a1c" />
+            </radialGradient>
+            <linearGradient id="wax-press" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a47a2e" />
+              <stop offset="1" stop-color="#edd48c" />
+            </linearGradient>
+          </defs>
+          <polygon points="115.9,60.0 116.4,62.0 116.6,64.0 116.5,65.9 116.3,67.9 115.9,69.9 115.5,71.8 114.9,73.7 114.2,75.5 113.4,77.3 112.2,79.0 110.9,80.6 109.4,82.0 107.8,83.3 106.1,84.5 104.6,85.8 103.4,87.1 102.4,88.6 101.6,90.3 101.1,92.1 100.7,94.1 100.1,96.1 99.4,98.1 98.4,99.8 97.1,101.3 95.5,102.4 93.7,103.2 91.8,103.7 89.8,104.2 87.9,104.6 86.0,105.1 84.3,105.7 82.6,106.4 81.0,107.2 79.4,108.1 77.8,108.9 76.2,109.7 74.5,110.5 72.8,111.2 71.1,112.1 69.3,112.9 67.6,114.0 65.8,115.0 63.9,116.1 62.0,117.0 60.0,117.7 58.0,118.0 56.0,117.8 54.0,117.1 52.1,116.0 50.4,114.6 48.7,113.2 47.1,111.8 45.5,110.6 43.8,109.7 42.1,109.1 40.3,108.8 38.4,108.6 36.4,108.4 34.5,108.0 32.6,107.5 30.8,106.7 29.2,105.6 27.7,104.4 26.3,103.1 24.9,101.8 23.6,100.4 22.4,99.0 21.2,97.5 20.1,95.9 19.2,94.3 18.5,92.5 17.9,90.6 17.5,88.7 17.0,86.8 16.5,85.1 15.8,83.5 14.7,82.1 13.3,80.8 11.7,79.5 9.8,78.3 8.0,76.9 6.4,75.4 5.1,73.7 4.2,71.9 3.8,69.9 3.8,67.9 4.1,65.9 4.6,63.9 5.1,61.9 5.5,60.0 5.9,58.1 6.2,56.2 6.4,54.4 6.6,52.5 6.8,50.6 7.2,48.8 7.6,46.9 8.1,45.1 8.6,43.3 9.0,41.4 9.3,39.5 9.6,37.6 9.9,35.6 10.3,33.6 11.0,31.7 12.0,30.0 13.4,28.5 15.1,27.4 17.1,26.5 19.2,25.8 21.4,25.2 23.4,24.6 25.1,23.9 26.6,22.9 27.9,21.7 28.9,20.3 29.9,18.6 30.9,16.9 32.0,15.2 33.3,13.7 34.6,12.3 36.2,11.2 37.8,10.1 39.5,9.3 41.2,8.4 43.0,7.7 44.8,7.0 46.6,6.4 48.5,6.0 50.4,5.8 52.4,5.8 54.3,6.1 56.3,6.5 58.1,7.0 60.0,7.4 61.8,7.5 63.7,7.4 65.6,6.9 67.6,6.3 69.6,5.5 71.7,4.9 73.8,4.5 75.9,4.5 77.9,4.9 79.7,5.9 81.3,7.2 82.8,8.8 84.1,10.5 85.4,12.2 86.7,13.8 87.9,15.3 89.3,16.6 90.6,17.9 91.9,19.1 93.3,20.4 94.6,21.6 95.8,22.9 97.1,24.2 98.4,25.4 99.8,26.6 101.4,27.7 103.0,28.7 104.7,29.8 106.4,31.0 107.9,32.4 109.1,33.9 109.9,35.6 110.4,37.6 110.5,39.6 110.3,41.7 110.1,43.7 109.9,45.7 109.9,47.6 110.3,49.3 111.0,51.0 111.9,52.7 113.0,54.4 114.2,56.2 115.1,58.1" fill="url(#wax)" />
+          <circle cx="60" cy="60" r="43" fill="url(#wax-press)" stroke="#7c5a1c" stroke-opacity="0.6" stroke-width="1.5" />
+          <g fill="#6f4f15" fill-opacity="0.55"><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(-5 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(5 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(25 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(35 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(55 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(65 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(85 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(95 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(115 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(125 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(145 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(155 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(175 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(185 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(205 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(215 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(235 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(245 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(265 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(275 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(295 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(305 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(325 60 60)" /><ellipse cx="60" cy="25" rx="2" ry="4.6" transform="rotate(335 60 60)" /></g>
+          <circle cx="60" cy="60" r="29" fill="none" stroke="#6f4f15" stroke-opacity="0.55" stroke-width="1" />
+        </svg>
         <span id="cover-monogram">T &amp; F</span>
       </button>
       <p class="cover-hint">Tap the seal to open</p>
